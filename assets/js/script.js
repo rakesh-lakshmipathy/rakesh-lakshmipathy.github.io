@@ -200,9 +200,9 @@ const articleKeywordSearch = document.querySelector("#article-keyword-search");
 let selectedArticleCategory = "all";
 
 articleFilterItems.sort((first, second) => {
-  const firstDate = first.querySelector("time")?.getAttribute("datetime") || "";
-  const secondDate = second.querySelector("time")?.getAttribute("datetime") || "";
-  return secondDate.localeCompare(firstDate);
+  const firstDate = Date.parse(first.querySelector("time")?.getAttribute("datetime") || "") || 0;
+  const secondDate = Date.parse(second.querySelector("time")?.getAttribute("datetime") || "") || 0;
+  return secondDate - firstDate;
 });
 articleFilterItems.forEach((item) => articleList.append(item));
 
